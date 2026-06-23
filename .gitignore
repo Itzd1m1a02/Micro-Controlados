@@ -1,69 +1,20 @@
-# Prerequisites
-*.d
+# Configurações e credenciais locais
+# Estes arquivos não devem ser enviados para o repositório.
+main/include/Config.local.h
 
-# Compiled Object files
-*.slo
-*.lo
-*.o
-*.obj
+# Arquivos e pastas do PlatformIO
+# O diretório .pio contém a build do projeto, firmwares e bibliotecas.
+# É essencial ignorá-lo para manter o repositório limpo.
+.pio/
 
-# Precompiled Headers
-*.gch
-*.pch
+# Arquivos de configuração do editor de código
+.vscode/      # Configurações do Visual Studio Code
+.idea/        # Configurações de IDEs da JetBrains (CLion)
 
-# Linker files
-*.ilk
+# Firmwares compilados
+*.bin
+*.elf
 
-# Debugger Files
-*.pdb
-
-# Compiled Dynamic libraries
-*.so
-*.dylib
-*.dll
-*.so.*
-
-
-# Fortran module files
-*.mod
-*.smod
-
-# Compiled Static libraries
-*.lai
-*.la
-*.a
-*.lib
-
-# Executables
-*.exe
-*.out
-*.app
-
-# Build directories
-build/
-Build/
-build-*/
-
-# CMake generated files
-CMakeFiles/
-CMakeCache.txt
-cmake_install.cmake
-Makefile
-install_manifest.txt
-compile_commands.json
-
-# Temporary files
-*.tmp
-*.log
-*.bak
-*.swp
-
-# vcpkg
-vcpkg_installed/
-
-# debug information files
-*.dwo
-
-# test output & cache
-Testing/
-.cache/
+# Arquivos de sistema operacional
+.DS_Store
+Thumbs.db
