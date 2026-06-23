@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel IoT - Index 2</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e1e2f;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .card {
+      background-color: #2a2a40;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+      text-align: center;
+      width: 300px;
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #00d2ff;
+    }
+
+    .dados-sensor {
+      background-color: #1e1e2f;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .dados-sensor p {
+      margin: 10px 0;
+      font-size: 1.2rem;
+    }
+
+    .destaque {
+      font-weight: bold;
+      color: #00ea5e;
+    }
+
+    .controles {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn-ligar {
+      background-color: #00ea5e;
+      color: #1e1e2f;
+    }
+
+    .btn-ligar:hover {
+      background-color: #00c24e;
+    }
+
+    .btn-desligar {
+      background-color: #ff4757;
+      color: #ffffff;
+    }
+
+    .btn-desligar:hover {
+      background-color: #df3846;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>Modo 2: Página index2</h2>
+
+    <div class="dados-sensor">
+      <p>Modo: <span id="modo" class="destaque">--</span></p>
+      <p>Hora: <span id="hora" class="destaque">--:--:--</span></p>
+      <p>Temperatura: <span id="temperatura" class="destaque">--</span> °C</p>
+      <p>Umidade: <span id="umidade" class="destaque">--</span> %</p>
+    </div>
+
+    <div class="controles">
+      <button class="btn-ligar" onclick="enviarComando('ligar')">Ligar LED</button>
+      <button class="btn-desligar" onclick="enviarComando('desligar')">Desligar LED</button>
+    </div>
+  </div>
+
+  <script>
+    console.log('Carregado index2.html');
+    const URL_INFO = "/info";
+    const URL_COMMAND = "/command?cmd=";
+    const URL_SET_MODE = "/setMode?mode=";
+
+    function formatModo(modo) {
+      switch (modo) {
+        case 1:
+          return 'Hora Atual';
+        case 2:
+          return 'Clima';
+        case 3:
+          return 'Hora e Clima';
+        default:
+          return 'Desconhecido';
+      }
+    }
+
+    async function buscarDados() {
+      try {
+        const resposta = await fetch(URL_INFO);
+        if (!resposta.ok) throw new Error('Falha ao buscar dados: ' + resposta.status);
+
+        const dados = await resposta.json();
+        document.getElementById('modo').innerText = formatModo(dados.mode);
+        document.getElementById('hora').innerText = dados.time;
+
+        if (dados.mode === 1) {
+          document.getElementById('temperatura').innerText = '--';
+          document.getElementById('umidade').innerText = '--';
+        } else {
+          document.getElementById('temperatura').innerText = dados.temperature.toFixed(1);
+          document.getElementById('umidade').innerText = dados.humidity.toFixed(1);
+        }
+
+      } catch (erro) {
+        console.warn('Erro ao buscar dados:', erro.message);
+      }
+    }
+
+    async function enviarComando(acao) {
+      try {
+        const resposta = await fetch(URL_COMMAND + acao);
+
+        if (resposta.ok) {
+          alert("Comando '" + acao + "' enviado com sucesso!");
+        } else {
+          alert('Erro ao enviar comando: ' + resposta.status);
+        }
+      } catch (erro) {
+        console.error('Falha ao enviar comando:', erro);
+        alert('Falha de comunicação com o dispositivo.');
+      }
+    }
+
+    function setMode(modo) {
+      fetch(URL_SET_MODE + modo)
+        .then(resposta => {
+          if (!resposta.ok) throw new Error('Status ' + resposta.status);
+          return resposta.text();
+        })
+        .then(() => buscarDados())
+        .catch(erro => console.error('Falha ao mudar modo:', erro));
+    }
+
+    buscarDados();
+    setInterval(buscarDados, 5000);
+  </script>
+</body>
+</html>

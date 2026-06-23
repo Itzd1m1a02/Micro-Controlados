@@ -1,0 +1,20 @@
+# Configurações e credenciais locais
+# Estes arquivos não devem ser enviados para o repositório.
+main/include/Config.local.h
+
+# Arquivos e pastas do PlatformIO
+# O diretório .pio contém a build do projeto, firmwares e bibliotecas.
+# É essencial ignorá-lo para manter o repositório limpo.
+.pio/
+
+# Arquivos de configuração do editor de código
+.vscode/      # Configurações do Visual Studio Code
+.idea/        # Configurações de IDEs da JetBrains (CLion)
+
+# Firmwares compilados
+*.bin
+*.elf
+
+# Arquivos de sistema operacional
+.DS_Store
+Thumbs.db
